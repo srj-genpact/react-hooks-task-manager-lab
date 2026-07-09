@@ -1,11 +1,14 @@
 import React, { createContext, useState, useEffect } from "react";
 
+// Create the context to share state across components
 export const TaskContext = createContext();
 
+// Provide state management for tasks and search filtering
 export function TaskProvider({ children }) {
   const [tasks, setTasks] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
 
+  // Fetch initial tasks from the mock server on mount
   useEffect(() => {
     fetch("http://localhost:6001/tasks")
       .then((r) => r.json())
@@ -13,6 +16,7 @@ export function TaskProvider({ children }) {
       .catch((err) => console.error("Error fetching tasks:", err));
   }, []);
 
+  // Post a new task to the server and update local state
   function addTask(title) {
     return fetch("http://localhost:6001/tasks", {
       method: "POST",
@@ -28,6 +32,7 @@ export function TaskProvider({ children }) {
       .catch((err) => console.error("Error adding task:", err));
   }
 
+  // Toggle completion status of a task via PATCH request and update local state
   function toggleComplete(id) {
     const task = tasks.find((t) => t.id === id);
     if (!task) return;
@@ -61,4 +66,5 @@ export function TaskProvider({ children }) {
     </TaskContext.Provider>
   );
 }
+
 

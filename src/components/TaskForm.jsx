@@ -3,7 +3,9 @@ import { TaskContext } from "../context/TaskContext";
 
 function TaskForm() {
   const [taskName, setTaskName] = useState("");
+  // Consume addTask from global context
   const { addTask } = useContext(TaskContext);
+  // Generate a unique ID for the input field to link it with the label for accessibility
   const taskId = useId();
 
   function handleSubmit(e) {
@@ -29,4 +31,5 @@ function TaskForm() {
 }
 
 export default TaskForm;
+
 
