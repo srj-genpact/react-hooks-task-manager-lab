@@ -1,26 +1,27 @@
-import React, { useRef, useState, useContext } from "react";
+import React, { useRef, useContext } from "react";
 import TaskList from "./TaskList";
 import { TaskContext } from "../context/TaskContext";
 
 function SearchBar() {
-  const [query, setQuery] = useState("");
+  const { setSearchQuery } = useContext(TaskContext);
+  const searchInputRef = useRef();
 
-  function handleSearch(e) {
-    setQuery(e.target.value);
+  function handleSearch() {
+    setSearchQuery(searchInputRef.current.value);
   }
-
 
   return (
     <div>
       <input
+        ref={searchInputRef}
         type="text"
         placeholder="Search tasks..."
-        value={query}
         onChange={handleSearch}
       />
-      <TaskList query={query}/>
+      <TaskList />
     </div>
   );
 }
 
 export default SearchBar;
+
